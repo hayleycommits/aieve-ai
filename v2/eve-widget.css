@@ -126,3 +126,19 @@
 .demo-note { font-size: 12px; line-height: 1.5; opacity: .78; margin: 10px 0 0; max-width: 60ch; }
 .demo-note a { color: inherit; text-decoration: underline; }
 @media (max-width: 480px) { body.has-pill { padding-bottom: 76px; } }
+
+/* Ring-me-back box, shown after a conversation (30 Nov 2026) */
+.vw-back { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
+.vw-back[hidden], .vw-note[hidden] { display: none; }
+.vw-back-h { margin: 0 0 10px; color: #e6c84a; font: 400 20px/1.2 'DM Serif Display', Georgia, serif; }
+.vw-back label { display: block; margin-bottom: 9px; color: #f6f5ea; font-size: 13px; }
+.vw-back label span { opacity: .75; }
+.vw-back input:not(.vw-hp) { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: #f6f5ea; color: #1f2e1b; font: 400 16px 'DM Sans', sans-serif; }
+.vw-back input:focus-visible { outline: 2px solid #e6c84a; outline-offset: 1px; }
+.vw-hp { position: absolute; left: -9999px; }
+.vw-btn-back { background: #e6c84a; color: #1f2e1b; display: flex; }
+.vw-back-msg { margin: 8px 0 0; min-height: 1.2em; color: #f6f5ea; font-size: 13px; }
+.vw-back-msg:empty { min-height: 0; margin: 0; }
+.vw.after .vw-bars, .vw.after .vw-transcript { display: none; }
+.vw.after .vw-btn-start { background: transparent; border: 1px solid rgba(255,255,255,.3); color: #f6f5ea; box-shadow: none; }
+.vw { max-height: calc(100vh - 32px); overflow-y: auto; }

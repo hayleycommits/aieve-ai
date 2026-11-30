@@ -26,7 +26,17 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="vw-timer" id="vwTimer"></div>
   <button class="vw-btn vw-btn-start" id="vwStart" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Start call</button>
   <button class="vw-btn vw-btn-end" id="vwEnd" type="button" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>End call</button>
-  <p class="vw-note">${NOTE}</p>
+  <form class="vw-back" id="vwBack" novalidate hidden>
+    <p class="vw-back-h">Want us to ring you about EVE?</p>
+    <label>Your name<input name="name" autocomplete="name" maxlength="80"></label>
+    <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>
+    <label>Venue <span>(optional)</span><input name="venue" autocomplete="organization" maxlength="90"></label>
+    <input class="vw-hp" name="hp_field2" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="vw-btn vw-btn-back" type="submit">Ring me back</button>
+    <p class="vw-back-msg" id="vwBackMsg" role="status" aria-live="polite"></p>
+    <p class="vw-note">We use these details only to ring you about EVE. <a href="/privacy-policy.html">Privacy policy</a></p>
+  </form>
+  <p class="vw-note" id="vwNote">${NOTE}</p>
 </div>`);
 
 const $ = (id) => document.getElementById(id);
@@ -49,7 +59,7 @@ let audioCtx = null, micStream = null, rafId = null, partialLine = null;
 const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 
 function openWidget() { vwPill.classList.add('hidden'); vw.classList.add('open'); }
-function closeWidget() { stopCall(); vw.classList.remove('open'); vwPill.classList.remove('hidden'); }
+function closeWidget() { const live = state === 'active' && secs >= 5 && !backDone; stopCall(); if (live) return; vw.classList.remove('open'); vwPill.classList.remove('hidden'); }
 
 function resetBars() {
   vwBarUser.querySelectorAll('span').forEach((b) => (b.style.height = '3px'));
@@ -79,8 +89,30 @@ function releaseMic() {
   resetBars();
 }
 
+// Ring-me-back box: offered once a real conversation has ended (30 Nov 2026). Same service as the Get started form.
+const vwBack = $('vwBack'), vwBackMsg = $('vwBackMsg');
+let backDone = false;
+function offerBack(show) { vwBack.hidden = !show; $('vwNote').hidden = show; vw.classList.toggle('after', show); }
+vwBack.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(vwBack));
+  if (!d.name.trim() || d.phone.replace(/\D/g, '').length < 9) { vwBackMsg.textContent = 'Please add your name and phone number.'; return; }
+  d.venue = d.venue.trim() || 'Venue not given';
+  d.when = 'Just talked to EVE on the website';
+  const b = vwBack.querySelector('button'); b.disabled = true; vwBackMsg.textContent = 'Sending…';
+  try {
+    const r = await fetch(START_URL.replace('eve-web-call', 'callback'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { backDone = true; vwBack.reset(); offerBack(false); vwSub.className = 'vw-sub'; vwSub.textContent = 'Thank you. We’ll ring you soon.'; }
+    else vwBackMsg.textContent = j.error || 'Sorry, that didn’t send. Please email hello@aieve.ai.';
+  } catch (err) { vwBackMsg.textContent = 'Sorry, that didn’t send. Please email hello@aieve.ai.'; }
+  b.disabled = false;
+});
+
 function setState(next, message) {
+  const talked = state === 'active' && secs >= 5;
   state = next;
+  if (next === 'idle') { if (talked && !backDone) { vwBackMsg.textContent = ''; offerBack(true); } } else offerBack(false);
   vwAva.className = next === 'idle' ? 'vw-ava' : 'vw-ava ringing';
   vwStart.style.display = next === 'idle' ? 'flex' : 'none';
   vwEnd.style.display = next === 'idle' ? 'none' : 'flex';
