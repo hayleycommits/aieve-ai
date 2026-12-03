@@ -62,7 +62,7 @@ clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});
         </form>
       </section>
       <section class="tile t-linen s7" style="padding:0;display:grid;align-content:center">
-        <div class="cal cal-gate" id="calgate"><div><span class="label">Booking calendar</span><p>Our calendar is run by LeadConnector, which sets cookies it needs to work. It only loads when you ask for it.</p><button class="btn" type="button" id="calload">Show the booking calendar</button><p class="fine-note">Or email <a href="mailto:hello@aieve.ai">hello@aieve.ai</a> and we&rsquo;ll find a time.</p></div></div>
+        <div style="padding:clamp(1.5rem,4vw,3rem)"><span class="label">What happens next</span><h2 style="font-size:2rem">We ring you, at a time that suits.</h2><p>Leave your number and we&rsquo;ll call to hear how your phones work, then set EVE up to match. Or email <a href="mailto:hello@aieve.ai">hello@aieve.ai</a> and we&rsquo;ll find a time.</p></div>
       </section>
       <section class="tile t-lemon s6"><span class="label">Prefer to just talk?</span><h2 style="font-size:2rem">Talk to EVE right now.</h2><button class="btn" type="button" data-talk>Talk to EVE</button><p class="demo-note">Recorded AI demo. We record and transcribe this call to run the demo and follow up if you ask. Please don&rsquo;t share sensitive information. <a href="/privacy-policy.html">Privacy policy</a></p></section>
       <section class="tile t-ink s6" id="contact"><span class="label">Contact us</span><h2 style="font-size:2rem">Email us any time.</h2><div class="mailrow"><a class="mail-hl" id="email" href="mailto:hello@aieve.ai">hello@aieve.ai</a><button type="button" id="copy">Copy</button><span id="copied" role="status" aria-live="polite"></span></div></section>
@@ -76,21 +76,6 @@ clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});
 </div>
 <script src="/v2/site.js?v=20261112"></script>
 <script type="module" src="/v2/eve-widget.js?v=20261130"></script>
-<script>
-(function () {
-  var btn = document.getElementById("calload"), gate = document.getElementById("calgate");
-  if (!btn) return;
-  btn.addEventListener("click", function () {
-    var f = document.createElement("iframe");
-    f.className = "cal"; f.src = "https://api.leadconnectorhq.com/widget/booking/bADszpd1744iWi1zvqPT";
-    f.title = "Get started with AI EVE: booking calendar"; f.id = "bADszpd1744iWi1zvqPT_1779712694658";
-    f.setAttribute("scrolling", "no"); f.style.cssText = "width:100%;min-height:720px;border:none;overflow:hidden;";
-    gate.replaceWith(f);
-    var s = document.createElement("script"); s.src = "https://link.msgsndr.com/js/form_embed.js"; document.body.appendChild(s);
-    f.focus();
-  });
-})();
-</script>
 <script>
 (function () {
   const f = document.getElementById("ringform"), msg = document.getElementById("ringmsg");
