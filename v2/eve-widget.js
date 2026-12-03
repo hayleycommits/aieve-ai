@@ -193,7 +193,9 @@ async function startCall(ev) {
   setState('connecting');
   connectTimer = setTimeout(() => { if (state === 'connecting') stopCall('EVE couldn’t connect just now. Please try again.'); }, CONNECT_TIMEOUT_MS);
   try {
-    const r = await fetch(START_URL, { method: 'POST', signal: AbortSignal.timeout(CONNECT_TIMEOUT_MS) });
+    const from = (() => { try { const u = new URL(document.referrer); return u.origin === location.origin ? '' : u.hostname; } catch { return ''; } })();
+    const utm = new URLSearchParams(location.search).get('utm_source') || '';
+    const r = await fetch(START_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ page: location.pathname, from, utm }), signal: AbortSignal.timeout(CONNECT_TIMEOUT_MS) });
     const call = await r.json().catch(() => ({}));
     if (state !== 'connecting' || mine !== attempt) return; // ended or timed out while waiting
     if (r.status === 429) {
