@@ -1,0 +1,26 @@
+# AI EVE
+
+> AI EVE is a UK company that makes EVE, an AI receptionist that answers the phone for independent restaurants, pubs, bars, cafés, hotels, inns and B&Bs. EVE answers on the first ring, day and night, answers everyday questions with the venue's own details, and takes booking requests and enquiries (tables, rooms, private hire, weddings) for the venue's team to confirm.
+
+- Venues keep their existing phone number; calls forward to EVE every time, only when nobody answers, or only when closed.
+- EVE says she is an AI, takes a message rather than guess, and never takes card details.
+- Live within 5 days. Month to month, 30 days' notice, no VAT to add.
+- Plans: EVE Answer £299/month (600 minutes), EVE Dashboard £499/month (1,000 minutes, recordings, transcripts, enquiries board), EVE Front of House £799/month (2,000 minutes). Extra minutes 15p (12p on Front of House).
+- Tailor-made: OpenTable and other booking systems, other languages, two calls at once, takeaway orders, venues outside the UK.
+- Try EVE: ring +44 20 3928 4107, or "Talk to EVE" on https://aieve.ai/. Contact: hello@aieve.ai
+
+## Pages
+- [Home](https://aieve.ai/): what EVE does
+- [Pricing](https://aieve.ai/pricing.html): plans and small print
+- [Questions answered](https://aieve.ai/faq.html): 20 common questions
+- [Hotels](https://aieve.ai/ai-receptionist-for-hotels.html)
+- [Restaurants](https://aieve.ai/ai-receptionist-for-restaurants.html)
+- [Pubs and bars](https://aieve.ai/ai-receptionist-for-pubs.html)
+- [Cafés](https://aieve.ai/ai-receptionist-for-cafes.html)
+- [Dental and physio practices](https://aieve.ai/practices.html)
+
+## Guides
+- [AI receptionist, answering service or voicemail?](https://aieve.ai/ai-receptionist-vs-answering-service.html)
+- [How an AI receptionist works with your existing number](https://aieve.ai/ai-receptionist-keep-your-number.html)
+- [What to look for in an AI receptionist for a UK venue](https://aieve.ai/choosing-an-ai-receptionist-uk.html)
+- [How to stop missing bookings when the pub phone rings](https://aieve.ai/stop-missing-bookings-pub-phone.html)
