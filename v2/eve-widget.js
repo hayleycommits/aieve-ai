@@ -168,6 +168,7 @@ function noteStart() {
 }
 
 const BUSY = 'EVE’s demo line is busy today. Ring her on 020 3928 4107, or press Get started and we’ll ring you.';
+const REGION = 'Sorry, EVE’s live demo isn’t available in your region. Email hello@aieve.ai and we’ll be glad to help.';
 const waitNote = (mins) => 'Thanks for trying EVE! Please wait ' + mins + (mins === 1 ? ' minute' : ' minutes') + ' before calling again, or ring her on 020 3928 4107.';
 
 async function startCall(ev) {
@@ -198,6 +199,7 @@ async function startCall(ev) {
     const r = await fetch(START_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ page: location.pathname, from, utm }), signal: AbortSignal.timeout(CONNECT_TIMEOUT_MS) });
     const call = await r.json().catch(() => ({}));
     if (state !== 'connecting' || mine !== attempt) return; // ended or timed out while waiting
+    if (call.error === 'region') { stopCall(REGION); return; }
     if (r.status === 429) {
       stopCall(call.error === 'busy' ? BUSY : waitNote(Math.min(60, Math.max(1, Math.ceil((call.retryAfterSecs || 600) / 60)))));
       return;
